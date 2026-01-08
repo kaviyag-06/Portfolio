@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
+import { Menu, X, Github } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
@@ -25,7 +25,9 @@ export const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-[#0a0a16]/80 backdrop-blur-lg border-b border-white/5 py-4' : 'bg-transparent py-6'
+        isScrolled
+          ? 'bg-[#0a0a16]/80 backdrop-blur-lg border-b border-white/5 py-4'
+          : 'bg-transparent py-6'
       }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
@@ -44,6 +46,16 @@ export const Navbar = () => {
               {link.name}
             </a>
           ))}
+
+          {/* GitHub Icon */}
+          <a
+            href="https://github.com/kaviyag-06"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-300 hover:text-white transition-colors"
+          >
+            <Github size={20} />
+          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -75,6 +87,16 @@ export const Navbar = () => {
                   {link.name}
                 </a>
               ))}
+
+              {/* GitHub Icon in Mobile Menu */}
+              <a
+                href="https://github.com/kaviyag-06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-white transition-colors mt-2"
+              >
+                <Github size={20} />
+              </a>
             </div>
           </motion.div>
         )}

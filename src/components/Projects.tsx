@@ -1,6 +1,6 @@
 import { SectionTitle } from './UI/SectionTitle';
 import { GlassCard } from './UI/GlassCard';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Figma } from 'lucide-react';
 
 const projects = [
   {
@@ -29,6 +29,29 @@ const projects = [
   }
 ];
 
+const figmaDesigns = [
+  {
+    title: "E-commerce Shop UI",
+    description: "A modern e-commerce interface design with focus on user experience and product showcase.",
+    link: "https://www.figma.com/proto/bVAdPQdCDCWIDR2j6Y3bkQ/Shop?node-id=0-1&t=IrGKA20FnEcgVafa-1"
+  },
+  {
+    title: "Music Streaming App",
+    description: "UI/UX design for a YouTube Music inspired streaming application with modern aesthetics.",
+    link: "https://www.figma.com/proto/Yt0sR9v29XINxC6I8F0zpi/YT-Music?node-id=0-1&t=gXhhwCXVfrxCFz5R-1"
+  },
+  {
+    title: "Poster Design",
+    description: "Clean and professional portfolio website design showcasing work and skills.",
+    link: "https://www.figma.com/proto/XGvXH1aJe1vfVwGNX1T2cc/Untitled?t=gXhhwCXVfrxCFz5R-1"
+  },
+  {
+    title: "Mobile App Design",
+    description: "Modern mobile application interface with intuitive navigation and user flow.",
+    link: "https://www.figma.com/proto/t23dWeRRMTMnzqhZ4T3VP2/Untitled?t=gXhhwCXVfrxCFz5R-1"
+  }
+];
+
 export const Projects = () => {
   return (
     <section id="projects" className="py-20 bg-black/20">
@@ -37,8 +60,6 @@ export const Projects = () => {
         
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, index) => {
-            // Default violet-ish styles since FitNexa (custom color) is removed
-            // Keeping logic generic in case custom colors are needed later
             const accentColor = (project as any).accentColor;
             
             const badgeStyle = accentColor 
@@ -68,6 +89,45 @@ export const Projects = () => {
               </GlassCard>
             );
           })}
+        </div>
+
+        {/* UI/UX Designs Section */}
+        <div className="mt-16">
+          <h2 className="text-2xl font-bold text-white mb-8 text-center">UI/UX Designs</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {figmaDesigns.map((design, index) => (
+              <a 
+                href={design.link} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                key={`design-${index}`}
+                className="group"
+              >
+                <GlassCard 
+                  delay={(projects.length + index) * 0.1} 
+                  className="flex flex-col h-full transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/20"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-2">
+                      <Figma size={20} className="text-violet-400" />
+                      <span className="text-sm text-violet-400">Figma Design</span>
+                    </div>
+                    <ExternalLink size={16} className="text-gray-500 group-hover:text-violet-400 transition-colors" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-violet-300 transition-colors">
+                    {design.title}
+                  </h3>
+                  <p className="text-gray-300 text-sm">{design.description}</p>
+                  <div className="mt-3 text-xs text-violet-400 flex items-center">
+                    View on Figma
+                    <svg className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </GlassCard>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
